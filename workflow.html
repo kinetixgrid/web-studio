@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build &amp; Purchasing Workflow | KinetixGrid Trust Protocol</title>
+  <meta name="description" content="See how KinetixGrid structures website purchasing, live staging previews, milestone sign-offs, and full source-code delivery so clients buy with zero risk." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap)" rel="stylesheet" />
+
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            void: '#070A12',
+            panel: '#0D121F',
+            elevated: '#131B2E',
+            emerald: { 400: '#34D399', 500: '#10B981', 600: '#059669' },
+            cyan: { 400: '#22D3EE', 500: '#06B6D4' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-void text-slate-200 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Shared Multi-Page Header -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-void/85 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg bg-panel border border-emerald-500/40 flex items-center justify-center shadow-lg shadow-emerald-500/10 group-hover:scale-105 transition-all">
+          <span class="font-display font-bold text-sm tracking-tighter bg-gradient-to-br from-emerald-400 to-cyan-400 bg-clip-text text-transparent">KG</span>
+        </div>
+        <span class="font-display font-bold text-white tracking-tight text-lg">Kinetix<span class="text-emerald-400">Grid</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="index.html" class="hover:text-emerald-400 transition-colors">Overview</a>
+        <a href="services.html" class="hover:text-emerald-400 transition-colors">Services &amp; Research</a>
+        <a href="domains.html" class="hover:text-emerald-400 transition-colors">Domain Ownership</a>
+        <a href="workflow.html" class="text-emerald-400 font-semibold">Build Workflow</a>
+        <a href="portfolio.html" class="hover:text-emerald-400 transition-colors">Case Studies</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="intake.html" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-void font-bold text-xs sm:text-sm px-4 py-2 rounded-lg transition-all shadow-lg shadow-emerald-500/20">
+          <span>Launch Brief</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-slate-800 text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-panel px-4 py-4 space-y-2.5 text-sm">
+      <a href="index.html" class="block py-1.5 text-slate-300 hover:text-emerald-400">Overview</a>
+      <a href="services.html" class="block py-1.5 text-slate-300 hover:text-emerald-400">Services, Pricing &amp; ROI Research</a>
+      <a href="domains.html" class="block py-1.5 text-slate-300 hover:text-emerald-400">100% Domain Ownership</a>
+      <a href="workflow.html" class="block py-1.5 text-emerald-400 font-semibold">6-Step Build &amp; Trust Workflow</a>
+      <a href="portfolio.html" class="block py-1.5 text-slate-300 hover:text-emerald-400">Live Case Studies</a>
+      <a href="intake.html" class="block w-full text-center py-2.5 mt-2 rounded-lg bg-emerald-500 text-void font-bold">Start Project Intake &rarr;</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative pt-14 pb-16 border-b border-slate-800/80 overflow-hidden">
+    <div class="absolute inset-0 kg-grid-bg kg-grid-mask pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Buyer Protection &amp; Delivery Protocol</span>
+      <h1 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2 max-w-3xl">
+        How Purchasing, Prototyping &amp; Handover Work
+      </h1>
+      <p class="text-slate-300 mt-4 max-w-2xl text-base leading-relaxed">
+        Hiring an independent studio shouldn’t feel like a leap of faith. Every KinetixGrid build follows a milestone-verified pipeline where <strong class="text-white">you review a live interactive staging link</strong> before paying your final balance.
+      </p>
+    </div>
+  </section>
+
+  <!-- 6-Phase Build & Purchasing Pipeline -->
+  <section class="py-20 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+        <!-- Phase 1 -->
+        <div class="kg-card rounded-2xl p-6 reveal-zoom">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/20">PHASE 01</span>
+            <span class="text-xs font-mono text-slate-400">$0 DUE TODAY</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mt-4">Interactive Brief &amp; Scope Audit</h3>
+          <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">
+            Submit your project goals, color palette, typography, and section content via our <a href="intake.html" class="text-emerald-400 underline">Intake Portal</a> (or paste your LinkedIn URL). Within 24 hours, Christopher J. Donalds reviews your brief and sends a written scope confirmation.
+          </p>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="kg-card rounded-2xl p-6 reveal-zoom reveal-delay-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded border border-cyan-500/20">PHASE 02</span>
+            <span class="text-xs font-mono text-slate-400">50% KICKOFF DEPOSIT</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mt-4">Written Agreement &amp; Deposit</h3>
+          <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">
+            Once we confirm your exact flat rate ($149 / $349 / $699+) and delivery date, you receive a clear invoice with itemized deliverables. A <strong class="text-white">50% deposit</strong> locks in your build slot (100% upfront only for $35–$70 quick edits).
+          </p>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="kg-card rounded-2xl p-6 reveal-zoom reveal-delay-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/20">PHASE 03</span>
+            <span class="text-xs font-mono text-slate-400">DAYS 1–4</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mt-4">Live Staging Link Deployment</h3>
+          <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">
+            We hand-code your responsive HTML5/Tailwind/JS build and push it to a private live preview URL. You can click through every page, test mobile layouts, and verify animations on your own phone and laptop.
+          </p>
+        </div>
+
+        <!-- Phase 4 -->
+        <div class="kg-card rounded-2xl p-6 reveal-zoom">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded border border-cyan-500/20">PHASE 04</span>
+            <span class="text-xs font-mono text-slate-400">2 REVISION ROUNDS</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mt-4">Collaborative Polish &amp; QA</h3>
+          <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">
+            Every new website package includes <strong class="text-white">2 structured revision rounds</strong> at zero extra cost. Need a headline tightened, an image swapped, or an accent tweaked? We refine it until you sign off on the staging build.
+          </p>
+        </div>
+
+        <!-- Phase 5 -->
+        <div class="kg-card rounded-2xl p-6 reveal-zoom reveal-delay-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/20">PHASE 05</span>
+            <span class="text-xs font-mono text-slate-400">FINAL 50% BALANCE</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mt-4">Final Sign-Off &amp; Domain Go-Live</h3>
+          <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">
+            Only after you approve the working staging site do you settle the remaining 50% balance. We immediately connect your custom `.com` domain, activate HTTPS/SSL encryption, and verify live search indexing.
+          </p>
+        </div>
+
+        <!-- Phase 6 -->
+        <div class="kg-card rounded-2xl p-6 reveal-zoom reveal-delay-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded border border-cyan-500/20">PHASE 06</span>
+            <span class="text-xs font-mono text-slate-400">PERMANENT HANDOFF</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mt-4">100% Source Code &amp; Repo Transfer</h3>
+          <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">
+            You receive the complete ZIP archive and/or GitHub repository ownership plus a clean handover guide. You can self-manage forever or request flat-rate $35–$70 edits whenever you need them.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Buyer Trust Guarantees -->
+  <section class="py-20 bg-panel/40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal-zoom">
+      <div class="kg-card rounded-3xl p-8 sm:p-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Client Trust Charter</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-2">Four Non-Negotiable Guarantees</h2>
+
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="p-4 rounded-xl bg-void border border-slate-800">
+            <div class="font-display font-bold text-white text-base">1. No Surprise Scope Creep</div>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Your quoted price is locked in writing before any deposit is paid. You will never be billed for unapproved hours.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-void border border-slate-800">
+            <div class="font-display font-bold text-white text-base">2. Direct Principal Communication</div>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">You work directly with Christopher J. Donalds via email, phone, or screen-share—never an outsourced ticket queue.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-void border border-slate-800">
+            <div class="font-display font-bold text-white text-base">3. Zero Credential Risk</div>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">We use registrar delegate access or live screen-share for DNS setup so you never expose master passwords.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-void border border-slate-800">
+            <div class="font-display font-bold text-white text-base">4. 14-Day Post-Launch Bug Warranty</div>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">If any link, form, or responsive breakpoint behaves unexpectedly within 14 days of launch, we patch it free within 24 hours.</p>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-sm text-slate-300">Ready to start Phase 01 with zero upfront cost?</div>
+          <a href="intake.html" class="w-full sm:w-auto text-center px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-void font-extrabold text-sm transition-all shadow-lg shadow-emerald-500/20">
+            Submit Project Brief &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shared Multi-Page Footer -->
+  <footer class="bg-panel border-t border-slate-800/80 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-void border border-emerald-500/40 flex items-center justify-center font-display font-bold text-xs text-emerald-400">KG</div>
+        <div>
+          <div class="font-display font-bold text-white text-sm">KinetixGrid</div>
+          <div class="text-xs text-slate-400">Engineered by Christopher J. Donalds &bull; Bowie, MD</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
+        <a href="index.html" class="hover:text-emerald-400">Overview</a>
+        <a href="services.html" class="hover:text-emerald-400">Services &amp; Research</a>
+        <a href="domains.html" class="hover:text-emerald-400">Domain Ownership</a>
+        <a href="workflow.html" class="hover:text-emerald-400">Workflow</a>
+        <a href="portfolio.html" class="hover:text-emerald-400">Case Studies</a>
+        <a href="intake.html" class="text-emerald-400 font-semibold hover:text-emerald-300">Start Intake &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
