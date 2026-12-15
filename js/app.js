@@ -1,5 +1,5 @@
 /**
- * KinetixGrid — Style 2 (Neo-Brutalist Craft) Interactive Engine
+ * KinetixGrid — Neo-Brutalist Craft (Cobalt Blue & Sunny Yellow) Interactive Engine
  * Architected by Christopher J. Donalds
  */
 
@@ -70,11 +70,11 @@ function initPortfolioFilter() {
       const selected = btn.getAttribute("data-filter");
 
       buttons.forEach((b) => {
-        b.classList.remove("active", "bg-ochre", "font-extrabold");
-        b.classList.add("bg-white", "font-bold");
+        b.classList.remove("active", "bg-cobalt", "text-white", "font-extrabold");
+        b.classList.add("bg-white", "text-ink", "font-bold");
       });
-      btn.classList.add("active", "bg-ochre", "font-extrabold");
-      btn.classList.remove("bg-white", "font-bold");
+      btn.classList.add("active", "bg-cobalt", "text-white", "font-extrabold");
+      btn.classList.remove("bg-white", "text-ink", "font-bold");
 
       cards.forEach((card) => {
         const categories = (card.getAttribute("data-category") || "").split(" ");
@@ -318,14 +318,14 @@ function initIntakeWizard() {
 
   // D. 8 Color Presets & Live Palette + Typography Preview
   const presets = {
+    cobalt: { bg: "#F4F5F7", secondary: "#FFFFFF", primary: "#2563EB", accent: "#FACC15" },
     brutalist: { bg: "#F3EFEA", secondary: "#FFFFFF", primary: "#D97706", accent: "#0F766E" },
-    blueprint: { bg: "#F7F7F5", secondary: "#FFFFFF", primary: "#EA580C", accent: "#2563EB" },
-    heritage: { bg: "#F4F1EA", secondary: "#122620", primary: "#C8963E", accent: "#1B4332" },
-    monochrome: { bg: "#09090B", secondary: "#121215", primary: "#FAFAFA", accent: "#F59E0B" },
-    ivory: { bg: "#FAF8F5", secondary: "#FFFFFF", primary: "#1C1917", accent: "#B45309" },
+    mint: { bg: "#E6EFEA", secondary: "#FFFFFF", primary: "#065F46", accent: "#10B981" },
+    monochrome: { bg: "#111315", secondary: "#1A1D21", primary: "#10B981", accent: "#F59E0B" },
+    terracotta: { bg: "#F5EFE6", secondary: "#FFFFFF", primary: "#B45309", accent: "#581C87" },
+    blueprint: { bg: "#F7F7F5", secondary: "#FFFFFF", primary: "#EA580C", accent: "#111827" },
     navy: { bg: "#0A192F", secondary: "#112240", primary: "#EAB308", accent: "#38BDF8" },
-    terracotta: { bg: "#FDF6F0", secondary: "#FFFBF7", primary: "#C2410C", accent: "#EA580C" },
-    emerald: { bg: "#070A12", secondary: "#0D121F", primary: "#10B981", accent: "#22D3EE" },
+    ivory: { bg: "#FAF8F5", secondary: "#FFFFFF", primary: "#1C1917", accent: "#B45309" },
   };
 
   function isColorLight(hex) {
@@ -354,11 +354,11 @@ function initIntakeWizard() {
 
     previewBox.style.backgroundColor = bg;
     previewInner.style.backgroundColor = sec;
-    previewTag.style.color = acc;
-    previewHeading.style.color = surfaceIsLight ? "#141414" : "#FFFFFF";
+    previewTag.style.color = isColorLight(bg) && isColorLight(acc) ? "#111827" : acc;
+    previewHeading.style.color = surfaceIsLight ? "#111827" : "#FFFFFF";
     previewBody.style.color = surfaceIsLight ? "#334155" : "#CBD5E1";
     previewBtn.style.backgroundColor = pri;
-    previewBtn.style.color = primaryIsLight ? "#141414" : "#FFFFFF";
+    previewBtn.style.color = primaryIsLight ? "#111827" : "#FFFFFF";
 
     if (fontPreference) {
       const selectedFontOpt = fontPreference.options[fontPreference.selectedIndex];
@@ -379,11 +379,11 @@ function initIntakeWizard() {
       if (!p) return;
 
       document.querySelectorAll(".preset-btn").forEach((b) => {
-        b.classList.remove("active", "bg-stonebg", "border-ink", "shadow-[3px_3px_0px_#141414]");
+        b.classList.remove("active", "bg-alabaster", "border-ink", "shadow-[3px_3px_0px_#111827]");
         b.classList.add("bg-white", "border-ink/30");
       });
       btn.classList.remove("bg-white", "border-ink/30");
-      btn.classList.add("active", "bg-stonebg", "border-ink", "shadow-[3px_3px_0px_#141414]");
+      btn.classList.add("active", "bg-alabaster", "border-ink", "shadow-[3px_3px_0px_#111827]");
 
       colorBg.value = p.bg;
       colorSecondary.value = p.secondary;
@@ -522,12 +522,12 @@ function initIntakeWizard() {
     const suggestedTitle = placeholders[(idx - 2) % placeholders.length];
 
     const newBlock = document.createElement("div");
-    newBlock.className = "section-block animate-section-in bg-stonebg border-2 border-ink shadow-[3px_3px_0px_#141414] rounded-xl p-5 space-y-4";
+    newBlock.className = "section-block animate-section-in bg-alabaster border-2 border-ink shadow-[3px_3px_0px_#111827] rounded-xl p-5 space-y-4";
     newBlock.setAttribute("data-section-index", String(idx));
 
     newBlock.innerHTML = `
       <div class="flex items-center justify-between">
-        <span class="section-badge text-xs font-mono uppercase tracking-wider text-tealcraft font-extrabold">Section #${idx}</span>
+        <span class="section-badge text-xs font-mono uppercase tracking-wider text-cobalt font-extrabold">Section #${idx}</span>
         <button type="button" class="remove-section-btn inline-flex items-center gap-1 text-xs font-mono font-extrabold text-rose-700 hover:text-rose-900 underline">
           <span>Remove Section</span> &times;
         </button>
@@ -537,20 +537,20 @@ function initIntakeWizard() {
         <div>
           <label class="block text-xs font-mono font-extrabold text-ink mb-1.5">Section Title / Topic *</label>
           <input type="text" name="Section_${idx}_Title" required placeholder="e.g., ${suggestedTitle}"
-                 class="section-title-input w-full px-3.5 py-2.5 rounded-lg bg-white border-2 border-ink text-ink placeholder-neutral-500 focus:outline-none text-sm font-medium" />
+                 class="section-title-input w-full px-3.5 py-2.5 rounded-lg bg-white border-2 border-ink text-ink placeholder-slate-500 focus:outline-none text-sm font-medium" />
         </div>
 
         <div>
           <label class="block text-xs font-mono font-extrabold text-ink mb-1.5">Attach Images / Media for This Section</label>
           <input type="file" name="Section_${idx}_Images" accept="image/*" multiple
-                 class="section-file-input block w-full text-xs text-ink file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-2 file:border-ink file:text-xs file:font-extrabold file:bg-ochre file:text-ink cursor-pointer bg-white border-2 border-ink rounded-lg p-1" />
+                 class="section-file-input block w-full text-xs text-ink file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-2 file:border-ink file:text-xs file:font-extrabold file:bg-sunyellow file:text-ink cursor-pointer bg-white border-2 border-ink rounded-lg p-1" />
         </div>
       </div>
 
       <div>
         <label class="block text-xs font-mono font-extrabold text-ink mb-1.5">Text / Information to Include *</label>
         <textarea name="Section_${idx}_Content" rows="3" required placeholder="Describe the copy, list items, or changes for this section..."
-                  class="section-content-input w-full px-3.5 py-2.5 rounded-lg bg-white border-2 border-ink text-ink placeholder-neutral-500 focus:outline-none text-sm font-medium"></textarea>
+                  class="section-content-input w-full px-3.5 py-2.5 rounded-lg bg-white border-2 border-ink text-ink placeholder-slate-500 focus:outline-none text-sm font-medium"></textarea>
       </div>
 
       <div class="image-preview-grid hidden grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3 pt-2"></div>
@@ -608,10 +608,10 @@ function initIntakeWizard() {
         typographyMood: fontPreference?.value || "",
         layoutStructure: siteStructure?.value || "",
         paletteHex: {
-          background: colorBg?.value.toUpperCase() || "#F3EFEA",
+          background: colorBg?.value.toUpperCase() || "#F4F5F7",
           secondarySurface: colorSecondary?.value.toUpperCase() || "#FFFFFF",
-          primaryBrand: colorPrimary?.value.toUpperCase() || "#D97706",
-          accentHighlight: colorAccent?.value.toUpperCase() || "#0F766E",
+          primaryBrand: colorPrimary?.value.toUpperCase() || "#2563EB",
+          accentHighlight: colorAccent?.value.toUpperCase() || "#FACC15",
         },
       },
       conversionAndLongevity: {

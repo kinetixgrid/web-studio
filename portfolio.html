@@ -17,11 +17,11 @@
       theme: {
         extend: {
           colors: {
-            stonebg: '#F3EFEA',
-            ink: '#141414',
-            ochre: '#D97706',
-            tealcraft: '#0F766E',
-            sand: '#E7E1D8'
+            alabaster: '#F4F5F7',
+            ink: '#111827',
+            cobalt: '#2563EB',
+            sunyellow: '#FACC15',
+            mist: '#E5E7EB'
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
@@ -34,28 +34,28 @@
   </script>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="bg-stonebg text-ink font-sans antialiased selection:bg-ochre selection:text-white">
+<body class="bg-alabaster text-ink font-sans antialiased selection:bg-cobalt selection:text-white">
 
   <!-- Shared Multi-Page Header -->
-  <header class="sticky top-0 z-50 bg-stonebg/95 backdrop-blur-md border-b-2 border-ink">
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-2 border-ink">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-lg bg-ochre border-2 border-ink shadow-[2px_2px_0px_#141414] flex items-center justify-center font-display font-extrabold text-sm text-ink group-hover:bg-tealcraft group-hover:text-white transition-colors">
+        <div class="w-9 h-9 rounded-lg bg-cobalt border-2 border-ink shadow-[2px_2px_0px_#111827] flex items-center justify-center font-display font-extrabold text-sm text-white group-hover:bg-sunyellow group-hover:text-ink transition-colors">
           KG
         </div>
         <span class="font-display font-extrabold text-ink tracking-tight text-xl">KinetixGrid</span>
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-ink">
-        <a href="index.html" class="hover:text-tealcraft transition-colors">Overview</a>
-        <a href="services.html" class="hover:text-tealcraft transition-colors">Services &amp; Research</a>
-        <a href="domains.html" class="hover:text-tealcraft transition-colors">Domain Ownership</a>
-        <a href="workflow.html" class="hover:text-tealcraft transition-colors">Build Workflow</a>
-        <a href="portfolio.html" class="underline decoration-2 decoration-ochre underline-offset-4">Case Studies</a>
+        <a href="index.html" class="hover:text-cobalt transition-colors">Overview</a>
+        <a href="services.html" class="hover:text-cobalt transition-colors">Services &amp; Research</a>
+        <a href="domains.html" class="hover:text-cobalt transition-colors">Domain Ownership</a>
+        <a href="workflow.html" class="hover:text-cobalt transition-colors">Build Workflow</a>
+        <a href="portfolio.html" class="underline decoration-2 decoration-cobalt underline-offset-4">Case Studies</a>
       </nav>
 
       <div class="flex items-center gap-3">
-        <a href="intake.html" class="nb-btn inline-flex items-center gap-2 bg-ochre hover:bg-amber-500 text-ink font-display font-extrabold text-xs sm:text-sm px-4 py-2 rounded-lg">
+        <a href="intake.html" class="nb-btn inline-flex items-center gap-2 bg-sunyellow hover:bg-yellow-300 text-ink font-display font-extrabold text-xs sm:text-sm px-4 py-2 rounded-lg">
           <span>Start Intake</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
         </a>
@@ -66,12 +66,12 @@
     </div>
 
     <div id="mobileMenu" class="hidden md:hidden border-t-2 border-ink bg-white px-4 py-4 space-y-2.5 text-sm font-bold">
-      <a href="index.html" class="block py-1.5 hover:text-tealcraft">Overview</a>
-      <a href="services.html" class="block py-1.5 hover:text-tealcraft">Services, Pricing &amp; ROI Research</a>
-      <a href="domains.html" class="block py-1.5 hover:text-tealcraft">Full Domain Ownership</a>
-      <a href="workflow.html" class="block py-1.5 hover:text-tealcraft">6-Step Build &amp; Trust Workflow</a>
-      <a href="portfolio.html" class="block py-1.5 text-ochre">Live Case Studies</a>
-      <a href="intake.html" class="nb-btn block w-full text-center py-2.5 mt-2 rounded-lg bg-ochre text-ink font-extrabold">Start Project Intake &rarr;</a>
+      <a href="index.html" class="block py-1.5 hover:text-cobalt">Overview</a>
+      <a href="services.html" class="block py-1.5 hover:text-cobalt">Services, Pricing &amp; ROI Research</a>
+      <a href="domains.html" class="block py-1.5 hover:text-cobalt">Full Domain Ownership</a>
+      <a href="workflow.html" class="block py-1.5 hover:text-cobalt">6-Step Build &amp; Trust Workflow</a>
+      <a href="portfolio.html" class="block py-1.5 text-cobalt">Live Case Studies</a>
+      <a href="intake.html" class="nb-btn block w-full text-center py-2.5 mt-2 rounded-lg bg-sunyellow text-ink font-extrabold">Start Project Intake &rarr;</a>
     </div>
   </header>
 
@@ -86,13 +86,13 @@
           <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink mt-3">
             Selected Websites &amp; Data Portals
           </h1>
-          <p class="text-neutral-700 mt-3 max-w-2xl text-base font-medium">
+          <p class="text-slate-700 mt-3 max-w-2xl text-base font-medium">
             Filter live deployments by category and see which KinetixGrid build tier benchmarks each architecture.
           </p>
         </div>
 
         <div id="portfolioFilters" class="flex flex-wrap gap-2.5">
-          <button type="button" data-filter="all" class="filter-btn active nb-btn px-4 py-2 rounded-lg text-xs font-mono font-extrabold bg-ochre text-ink">
+          <button type="button" data-filter="all" class="filter-btn active nb-btn px-4 py-2 rounded-lg text-xs font-mono font-extrabold bg-cobalt text-white">
             ALL_SYSTEMS (04)
           </button>
           <button type="button" data-filter="resumes" class="filter-btn nb-btn px-4 py-2 rounded-lg text-xs font-mono font-bold bg-white text-ink">
@@ -124,41 +124,41 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border border-ink"></span>
                 <span class="ml-2 text-[10px] font-mono text-emerald-200 truncate">chrisd332.github.io/virtual_resume/</span>
               </div>
-              <div class="bg-white border-2 border-ink rounded-xl p-4 shadow-[3px_3px_0px_#141414] nb-viewport-zoom">
-                <div class="text-[11px] font-mono font-extrabold text-tealcraft">MIS &amp; DATA ANALYTICS PORTFOLIO</div>
+              <div class="bg-white border-2 border-ink rounded-xl p-4 shadow-[3px_3px_0px_#111827] nb-viewport-zoom">
+                <div class="text-[11px] font-mono font-extrabold text-cobalt">MIS &amp; DATA ANALYTICS PORTFOLIO</div>
                 <div class="font-display font-extrabold text-ink text-lg mt-1">Christopher J. Donalds</div>
-                <p class="text-xs text-neutral-700 mt-1 line-clamp-2 font-medium">Interactive career showcase highlighting SQL/Python architecture, Power BI dashboards, and internship outcomes.</p>
+                <p class="text-xs text-slate-700 mt-1 line-clamp-2 font-medium">Interactive career showcase highlighting SQL/Python architecture, Power BI dashboards, and internship outcomes.</p>
                 <div class="mt-3 flex gap-2">
-                  <span class="px-2 py-0.5 rounded text-[10px] bg-stonebg border border-ink text-ink font-mono font-bold">Case Studies</span>
-                  <span class="px-2 py-0.5 rounded text-[10px] bg-ochre border border-ink text-ink font-mono font-bold">Interactive CV</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] bg-alabaster border border-ink text-ink font-mono font-bold">Case Studies</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] bg-sunyellow border border-ink text-ink font-mono font-bold">Interactive CV</span>
                 </div>
               </div>
             </div>
 
             <div class="p-6">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-mono font-extrabold text-tealcraft">Resumes &amp; Portfolios</span>
-                <span class="text-xs font-mono font-bold text-neutral-600">Tier 1 Benchmark ($149)</span>
+                <span class="text-xs font-mono font-extrabold text-cobalt">Resumes &amp; Portfolios</span>
+                <span class="text-xs font-mono font-bold text-slate-600">Tier 1 Benchmark ($149)</span>
               </div>
               <h2 class="font-display font-extrabold text-xl text-ink mt-2">Christopher J. Donalds Virtual Resume</h2>
-              <p class="text-sm text-neutral-700 mt-2 leading-relaxed font-medium">
+              <p class="text-sm text-slate-700 mt-2 leading-relaxed font-medium">
                 Structured executive portfolio engineered to convert static PDF resumes into an interactive digital showcase with case studies, technical skill matrices, and direct recruiter actions.
               </p>
               <div class="mt-4 flex flex-wrap gap-2">
-                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-stonebg border border-ink text-ink">HTML5</span>
-                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-stonebg border border-ink text-ink">CSS3</span>
-                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-stonebg border border-ink text-ink">JavaScript</span>
-                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-stonebg border border-ink text-ink">GitHub Pages</span>
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-alabaster border border-ink text-ink">HTML5</span>
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-alabaster border border-ink text-ink">CSS3</span>
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-alabaster border border-ink text-ink">JavaScript</span>
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-alabaster border border-ink text-ink">GitHub Pages</span>
               </div>
             </div>
           </div>
 
           <div class="px-6 pb-6 pt-2 flex items-center justify-between">
-            <a href="https://chrisd332.github.io/virtual_resume/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-extrabold text-tealcraft hover:text-ochre">
+            <a href="https://chrisd332.github.io/virtual_resume/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-extrabold text-cobalt hover:text-blue-800">
               <span>Inspect Live Site</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
-            <a href="intake.html?package=tier1" class="text-xs font-mono font-extrabold text-ink hover:text-ochre underline">
+            <a href="intake.html?package=tier1" class="text-xs font-mono font-extrabold text-ink hover:text-cobalt underline">
               Build Similar ($149) &rarr;
             </a>
           </div>
@@ -167,47 +167,47 @@
         <!-- Case Study 2: The Nocturne Key -->
         <article data-category="business" class="portfolio-card nb-card group rounded-2xl overflow-hidden flex flex-col justify-between reveal-zoom reveal-delay-1">
           <div>
-            <div class="h-56 bg-[#26201A] p-5 border-b-2 border-ink relative overflow-hidden">
+            <div class="h-56 bg-[#1E1B18] p-5 border-b-2 border-ink relative overflow-hidden">
               <div class="flex items-center gap-1.5 mb-3">
                 <span class="w-2.5 h-2.5 rounded-full bg-rose-400 border border-ink"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-300 border border-ink"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border border-ink"></span>
                 <span class="ml-2 text-[10px] font-mono text-amber-200 truncate">thenocturnekey.com</span>
               </div>
-              <div class="bg-white border-2 border-ink rounded-xl p-4 shadow-[3px_3px_0px_#141414] nb-viewport-zoom">
-                <div class="text-[11px] font-mono font-extrabold text-ochre">EDITORIAL LUXURY TRAVEL</div>
+              <div class="bg-white border-2 border-ink rounded-xl p-4 shadow-[3px_3px_0px_#111827] nb-viewport-zoom">
+                <div class="text-[11px] font-mono font-extrabold text-cobalt">EDITORIAL LUXURY TRAVEL</div>
                 <div class="font-display font-extrabold text-ink text-lg mt-1">The Nocturne Key</div>
-                <p class="text-xs text-neutral-700 mt-1 line-clamp-2 font-medium">Curated multi-city boutique hotel directory spanning Paris, Tokyo, London, New York, Dubai &amp; Rome.</p>
+                <p class="text-xs text-slate-700 mt-1 line-clamp-2 font-medium">Curated multi-city boutique hotel directory spanning Paris, Tokyo, London, New York, Dubai &amp; Rome.</p>
                 <div class="mt-3 flex gap-2">
-                  <span class="px-2 py-0.5 rounded text-[10px] bg-stonebg border border-ink text-ink font-mono font-bold">6 City Guides</span>
-                  <span class="px-2 py-0.5 rounded text-[10px] bg-tealcraft border border-ink text-white font-mono font-bold">Custom Domain</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] bg-alabaster border border-ink text-ink font-mono font-bold">6 City Guides</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] bg-cobalt border border-ink text-white font-mono font-bold">Custom Domain</span>
                 </div>
               </div>
             </div>
 
             <div class="p-6">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-mono font-extrabold text-ochre">Business &amp; Brand</span>
-                <span class="text-xs font-mono font-bold text-neutral-600">Tier 2/3 Benchmark ($349–$699)</span>
+                <span class="text-xs font-mono font-extrabold text-cobalt">Business &amp; Brand</span>
+                <span class="text-xs font-mono font-bold text-slate-600">Tier 2/3 Benchmark ($349–$699)</span>
               </div>
               <h2 class="font-display font-extrabold text-xl text-ink mt-2">The Nocturne Key</h2>
-              <p class="text-sm text-neutral-700 mt-2 leading-relaxed font-medium">
+              <p class="text-sm text-slate-700 mt-2 leading-relaxed font-medium">
                 Editorial luxury boutique hotel publication featuring multi-city destination guides, custom `.com` DNS routing, newsletter integration, and high-converting editorial typography.
               </p>
               <div class="mt-4 flex flex-wrap gap-2">
-                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-stonebg border border-ink text-ink">Editorial UI</span>
-                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-stonebg border border-ink text-ink">Custom .COM</span>
-                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-stonebg border border-ink text-ink">Lead Capture</span>
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-alabaster border border-ink text-ink">Editorial UI</span>
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-alabaster border border-ink text-ink">Custom .COM</span>
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-alabaster border border-ink text-ink">Lead Capture</span>
               </div>
             </div>
           </div>
 
           <div class="px-6 pb-6 pt-2 flex items-center justify-between">
-            <a href="https://thenocturnekey.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-extrabold text-tealcraft hover:text-ochre">
+            <a href="https://thenocturnekey.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-extrabold text-cobalt hover:text-blue-800">
               <span>Inspect Live Site</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
-            <a href="intake.html?package=tier2" class="text-xs font-mono font-extrabold text-ink hover:text-ochre underline">
+            <a href="intake.html?package=tier2" class="text-xs font-mono font-extrabold text-ink hover:text-cobalt underline">
               Build Similar ($349) &rarr;
             </a>
           </div>
@@ -223,40 +223,40 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border border-ink"></span>
                 <span class="ml-2 text-[10px] font-mono text-sky-200 truncate">chrisd332.github.io/nonprofit-analytics-portal/</span>
               </div>
-              <div class="bg-white border-2 border-ink rounded-xl p-4 shadow-[3px_3px_0px_#141414] nb-viewport-zoom">
-                <div class="text-[11px] font-mono font-extrabold text-tealcraft">ENTERPRISE DATA &amp; WEB PORTAL</div>
+              <div class="bg-white border-2 border-ink rounded-xl p-4 shadow-[3px_3px_0px_#111827] nb-viewport-zoom">
+                <div class="text-[11px] font-mono font-extrabold text-cobalt">ENTERPRISE DATA &amp; WEB PORTAL</div>
                 <div class="font-display font-extrabold text-ink text-lg mt-1">Humanitarian Analytics Portal</div>
-                <p class="text-xs text-neutral-700 mt-1 line-clamp-2 font-medium">Interactive nonprofit donor &amp; resource tracking portal backed by a star-schema PostgreSQL &amp; dbt warehouse.</p>
+                <p class="text-xs text-slate-700 mt-1 line-clamp-2 font-medium">Interactive nonprofit donor &amp; resource tracking portal backed by a star-schema PostgreSQL &amp; dbt warehouse.</p>
                 <div class="mt-3 flex gap-2">
-                  <span class="px-2 py-0.5 rounded text-[10px] bg-stonebg border border-ink text-ink font-mono font-bold">PostgreSQL / dbt</span>
-                  <span class="px-2 py-0.5 rounded text-[10px] bg-ochre border border-ink text-ink font-mono font-bold">Interactive KPIs</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] bg-alabaster border border-ink text-ink font-mono font-bold">PostgreSQL / dbt</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] bg-sunyellow border border-ink text-ink font-mono font-bold">Interactive KPIs</span>
                 </div>
               </div>
             </div>
 
             <div class="p-6">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-mono font-extrabold text-tealcraft">Data &amp; Web Apps</span>
-                <span class="text-xs font-mono font-bold text-neutral-600">Tier 3 Benchmark ($699+)</span>
+                <span class="text-xs font-mono font-extrabold text-cobalt">Data &amp; Web Apps</span>
+                <span class="text-xs font-mono font-bold text-slate-600">Tier 3 Benchmark ($699+)</span>
               </div>
               <h2 class="font-display font-extrabold text-xl text-ink mt-2">Humanitarian Data Warehouse &amp; Portal</h2>
-              <p class="text-sm text-neutral-700 mt-2 leading-relaxed font-medium">
+              <p class="text-sm text-slate-700 mt-2 leading-relaxed font-medium">
                 Multi-view analytics web portal visualizing nonprofit donor allocation and crisis response KPIs, engineered for executive stakeholder clarity and instant filtering.
               </p>
               <div class="mt-4 flex flex-wrap gap-2">
-                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-stonebg border border-ink text-ink">PostgreSQL</span>
-                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-stonebg border border-ink text-ink">dbt</span>
-                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-stonebg border border-ink text-ink">HTML/CSS/JS</span>
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-alabaster border border-ink text-ink">PostgreSQL</span>
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-alabaster border border-ink text-ink">dbt</span>
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-alabaster border border-ink text-ink">HTML/CSS/JS</span>
               </div>
             </div>
           </div>
 
           <div class="px-6 pb-6 pt-2 flex items-center justify-between">
-            <a href="https://chrisd332.github.io/nonprofit-analytics-portal/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-extrabold text-tealcraft hover:text-ochre">
+            <a href="https://chrisd332.github.io/nonprofit-analytics-portal/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-extrabold text-cobalt hover:text-blue-800">
               <span>Inspect Live Portal</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
-            <a href="intake.html?package=tier3" class="text-xs font-mono font-extrabold text-ink hover:text-ochre underline">
+            <a href="intake.html?package=tier3" class="text-xs font-mono font-extrabold text-ink hover:text-cobalt underline">
               Build Similar ($699+) &rarr;
             </a>
           </div>
@@ -265,47 +265,47 @@
         <!-- Case Study 4: Lupus Flare Tracking & Predictive Dashboard -->
         <article data-category="webapps" class="portfolio-card nb-card group rounded-2xl overflow-hidden flex flex-col justify-between reveal-zoom reveal-delay-1">
           <div>
-            <div class="h-56 bg-[#271C3A] p-5 border-b-2 border-ink relative overflow-hidden">
+            <div class="h-56 bg-[#1E1B4B] p-5 border-b-2 border-ink relative overflow-hidden">
               <div class="flex items-center gap-1.5 mb-3">
                 <span class="w-2.5 h-2.5 rounded-full bg-rose-400 border border-ink"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-300 border border-ink"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border border-ink"></span>
-                <span class="ml-2 text-[10px] font-mono text-purple-200 truncate">Full-Stack Analytics Showcase</span>
+                <span class="ml-2 text-[10px] font-mono text-indigo-200 truncate">Full-Stack Analytics Showcase</span>
               </div>
-              <div class="bg-white border-2 border-ink rounded-xl p-4 shadow-[3px_3px_0px_#141414] nb-viewport-zoom">
-                <div class="text-[11px] font-mono font-extrabold text-ochre">HEALTH ANALYTICS WEB PORTAL</div>
+              <div class="bg-white border-2 border-ink rounded-xl p-4 shadow-[3px_3px_0px_#111827] nb-viewport-zoom">
+                <div class="text-[11px] font-mono font-extrabold text-cobalt">HEALTH ANALYTICS WEB PORTAL</div>
                 <div class="font-display font-extrabold text-ink text-lg mt-1">Lupus Flare Tracking &amp; Predictive App</div>
-                <p class="text-xs text-neutral-700 mt-1 line-clamp-2 font-medium">Full-stack Python, Streamlit &amp; SQLite engine paired with a responsive Tailwind web portal.</p>
+                <p class="text-xs text-slate-700 mt-1 line-clamp-2 font-medium">Full-stack Python, Streamlit &amp; SQLite engine paired with a responsive Tailwind web portal.</p>
                 <div class="mt-3 flex gap-2">
-                  <span class="px-2 py-0.5 rounded text-[10px] bg-stonebg border border-ink text-ink font-mono font-bold">Python / SQLite</span>
-                  <span class="px-2 py-0.5 rounded text-[10px] bg-tealcraft border border-ink text-white font-mono font-bold">Tailwind UI</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] bg-alabaster border border-ink text-ink font-mono font-bold">Python / SQLite</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] bg-cobalt border border-ink text-white font-mono font-bold">Tailwind UI</span>
                 </div>
               </div>
             </div>
 
             <div class="p-6">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-mono font-extrabold text-ochre">Data &amp; Web Apps</span>
-                <span class="text-xs font-mono font-bold text-neutral-600">Tier 3 Benchmark ($699+)</span>
+                <span class="text-xs font-mono font-extrabold text-cobalt">Data &amp; Web Apps</span>
+                <span class="text-xs font-mono font-bold text-slate-600">Tier 3 Benchmark ($699+)</span>
               </div>
               <h2 class="font-display font-extrabold text-xl text-ink mt-2">Lupus Flare Tracking &amp; Predictive Dashboard</h2>
-              <p class="text-sm text-neutral-700 mt-2 leading-relaxed font-medium">
+              <p class="text-sm text-slate-700 mt-2 leading-relaxed font-medium">
                 Responsive web portal and analytics engine featuring daily symptom, weather, nutrition, and activity logging with structured clinical report exports.
               </p>
               <div class="mt-4 flex flex-wrap gap-2">
-                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-stonebg border border-ink text-ink">Tailwind CSS</span>
-                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-stonebg border border-ink text-ink">JavaScript</span>
-                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-stonebg border border-ink text-ink">Python &amp; SQLite</span>
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-alabaster border border-ink text-ink">Tailwind CSS</span>
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-alabaster border border-ink text-ink">JavaScript</span>
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-alabaster border border-ink text-ink">Python &amp; SQLite</span>
               </div>
             </div>
           </div>
 
           <div class="px-6 pb-6 pt-2 flex items-center justify-between">
-            <a href="https://github.com/chrisd332" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-extrabold text-tealcraft hover:text-ochre">
+            <a href="https://github.com/chrisd332" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-extrabold text-cobalt hover:text-blue-800">
               <span>Inspect Repository</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
-            <a href="intake.html?package=tier3" class="text-xs font-mono font-extrabold text-ink hover:text-ochre underline">
+            <a href="intake.html?package=tier3" class="text-xs font-mono font-extrabold text-ink hover:text-cobalt underline">
               Build Similar ($699+) &rarr;
             </a>
           </div>
@@ -319,19 +319,19 @@
   <footer class="bg-white border-t-2 border-ink py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg bg-ochre border-2 border-ink flex items-center justify-center font-display font-extrabold text-xs text-ink">KG</div>
+        <div class="w-8 h-8 rounded-lg bg-cobalt border-2 border-ink flex items-center justify-center font-display font-extrabold text-xs text-white">KG</div>
         <div>
           <div class="font-display font-extrabold text-ink text-sm">KinetixGrid</div>
-          <div class="text-xs text-neutral-600 font-medium">Engineered by Christopher J. Donalds &bull; Bowie, MD</div>
+          <div class="text-xs text-slate-600 font-medium">Engineered by Christopher J. Donalds &bull; Bowie, MD</div>
         </div>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-bold text-ink">
-        <a href="index.html" class="hover:text-ochre">Overview</a>
-        <a href="services.html" class="hover:text-ochre">Services &amp; Research</a>
-        <a href="domains.html" class="hover:text-ochre">Domain Ownership</a>
-        <a href="workflow.html" class="hover:text-ochre">Workflow</a>
-        <a href="portfolio.html" class="hover:text-ochre">Case Studies</a>
-        <a href="intake.html" class="text-tealcraft underline hover:text-ochre">Start Intake &rarr;</a>
+        <a href="index.html" class="hover:text-cobalt">Overview</a>
+        <a href="services.html" class="hover:text-cobalt">Services &amp; Research</a>
+        <a href="domains.html" class="hover:text-cobalt">Domain Ownership</a>
+        <a href="workflow.html" class="hover:text-cobalt">Workflow</a>
+        <a href="portfolio.html" class="hover:text-cobalt">Case Studies</a>
+        <a href="intake.html" class="text-cobalt underline hover:text-blue-800">Start Intake &rarr;</a>
       </div>
     </div>
   </footer>
