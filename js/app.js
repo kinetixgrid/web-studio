@@ -1,12 +1,11 @@
 /**
- * KinetixGrid — Global Interactive Motion, Calculator, Portfolio & Intake Engine
+ * KinetixGrid — Style 2 (Neo-Brutalist Craft) Interactive Engine
  * Architected by Christopher J. Donalds
  */
 
 document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
   initScrollRevealAnimations();
-  initCardSpotlights();
   initPortfolioFilter();
   initTcoCalculator();
   initIntakeWizard();
@@ -57,25 +56,7 @@ function initScrollRevealAnimations() {
 }
 
 /* ==========================================================================
-   3. Mouse-Reactive Border Spotlight on .kg-card Elements
-   ========================================================================== */
-function initCardSpotlights() {
-  const cards = document.querySelectorAll(".kg-card");
-  if (!cards.length) return;
-
-  cards.forEach((card) => {
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty("--mouse-x", `${x}px`);
-      card.style.setProperty("--mouse-y", `${y}px`);
-    });
-  });
-}
-
-/* ==========================================================================
-   4. Interactive Portfolio Category Filter (portfolio.html)
+   3. Interactive Portfolio Category Filter (portfolio.html)
    ========================================================================== */
 function initPortfolioFilter() {
   const filterContainer = document.getElementById("portfolioFilters");
@@ -89,11 +70,11 @@ function initPortfolioFilter() {
       const selected = btn.getAttribute("data-filter");
 
       buttons.forEach((b) => {
-        b.classList.remove("active", "bg-emerald-500", "text-void", "font-bold");
-        b.classList.add("bg-panel", "text-slate-300", "border", "border-slate-800");
+        b.classList.remove("active", "bg-ochre", "font-extrabold");
+        b.classList.add("bg-white", "font-bold");
       });
-      btn.classList.add("active", "bg-emerald-500", "text-void", "font-bold");
-      btn.classList.remove("bg-panel", "text-slate-300", "border", "border-slate-800");
+      btn.classList.add("active", "bg-ochre", "font-extrabold");
+      btn.classList.remove("bg-white", "font-bold");
 
       cards.forEach((card) => {
         const categories = (card.getAttribute("data-category") || "").split(" ");
@@ -110,7 +91,7 @@ function initPortfolioFilter() {
 }
 
 /* ==========================================================================
-   5. 3-Year Total Cost of Ownership (TCO) Savings Calculator (services.html)
+   4. 3-Year Total Cost of Ownership (TCO) Savings Calculator (services.html)
    ========================================================================== */
 function initTcoCalculator() {
   const slider = document.getElementById("tcoMonthlySlider");
@@ -119,11 +100,11 @@ function initTcoCalculator() {
   const netSavingsEl = document.getElementById("tcoNetSavings");
   if (!slider || !monthlyLabel || !rentedTotalEl || !netSavingsEl) return;
 
-  const kinetixThreeYearCost = 385; // $349 Tier 2 + ($12 * 3 yrs registrar)
+  const kinetixThreeYearCost = 385; // $349 Tier 2 + (~$12 * 3 yrs registrar)
 
   function updateTco() {
     const monthly = parseInt(slider.value, 10) || 36;
-    const rentedThreeYear = monthly * 36 + 60; // 36 mos + $20/yr marked-up domain
+    const rentedThreeYear = monthly * 36 + 60;
     const savings = Math.max(0, rentedThreeYear - kinetixThreeYearCost);
 
     let tierDesc = "Standard Biz Builder";
@@ -140,7 +121,7 @@ function initTcoCalculator() {
 }
 
 /* ==========================================================================
-   6. Client Project Intake Wizard (intake.html)
+   5. Client Project Intake Wizard (intake.html)
    ========================================================================== */
 function initIntakeWizard() {
   const form = document.getElementById("projectIntakeForm");
@@ -193,9 +174,7 @@ function initIntakeWizard() {
 
   let sectionCounter = 1;
 
-  // ------------------------------------------------------------------------
-  // A. URL Query Parameter Pre-Selection (?package=tier1|tier2|tier3|update35...)
-  // ------------------------------------------------------------------------
+  // A. URL Query Parameter Pre-Selection
   const urlParams = new URLSearchParams(window.location.search);
   const pkgParam = (urlParams.get("package") || "").toLowerCase();
   const packageMap = {
@@ -211,9 +190,7 @@ function initIntakeWizard() {
     packageSelect.value = packageMap[pkgParam];
   }
 
-  // ------------------------------------------------------------------------
-  // B. LinkedIn Fast-Track & Fail-Safe Fallback Evaluator
-  // ------------------------------------------------------------------------
+  // B. LinkedIn Fast-Track & Fail-Safe Evaluator
   function evaluateLinkedInFallback() {
     if (!linkedinToggle || !linkedinToggle.checked) {
       if (hiddenFallbackInput) hiddenFallbackInput.value = "Not Applicable (Manual Section Entry Selected)";
@@ -304,9 +281,7 @@ function initIntakeWizard() {
     });
   }
 
-  // ------------------------------------------------------------------------
   // C. Live Estimate Calculator
-  // ------------------------------------------------------------------------
   function updateEstimate() {
     if (!packageSelect || !domainPlan || !liveEstimatePrice || !liveEstimateNote) return;
 
@@ -341,18 +316,16 @@ function initIntakeWizard() {
     updateLivePrompt();
   });
 
-  // ------------------------------------------------------------------------
   // D. 8 Color Presets & Live Palette + Typography Preview
-  // ------------------------------------------------------------------------
   const presets = {
-    emerald: { bg: "#070A12", secondary: "#0D121F", primary: "#10B981", accent: "#22D3EE", lightText: false },
-    ivory: { bg: "#FAF8F5", secondary: "#FFFFFF", primary: "#1C1917", accent: "#B45309", lightText: true },
-    navy: { bg: "#0A192F", secondary: "#112240", primary: "#EAB308", accent: "#38BDF8", lightText: false },
-    purple: { bg: "#130E1F", secondary: "#1E1633", primary: "#A855F7", accent: "#F472B6", lightText: false },
-    sage: { bg: "#F2F5F3", secondary: "#FFFFFF", primary: "#2F5241", accent: "#6B9080", lightText: true },
-    terracotta: { bg: "#FDF6F0", secondary: "#FFFBF7", primary: "#C2410C", accent: "#EA580C", lightText: true },
-    crimson: { bg: "#111111", secondary: "#1C1917", primary: "#EF4444", accent: "#F59E0B", lightText: false },
-    oceanic: { bg: "#082F49", secondary: "#0C4A6E", primary: "#38BDF8", accent: "#FDE68A", lightText: false },
+    brutalist: { bg: "#F3EFEA", secondary: "#FFFFFF", primary: "#D97706", accent: "#0F766E" },
+    blueprint: { bg: "#F7F7F5", secondary: "#FFFFFF", primary: "#EA580C", accent: "#2563EB" },
+    heritage: { bg: "#F4F1EA", secondary: "#122620", primary: "#C8963E", accent: "#1B4332" },
+    monochrome: { bg: "#09090B", secondary: "#121215", primary: "#FAFAFA", accent: "#F59E0B" },
+    ivory: { bg: "#FAF8F5", secondary: "#FFFFFF", primary: "#1C1917", accent: "#B45309" },
+    navy: { bg: "#0A192F", secondary: "#112240", primary: "#EAB308", accent: "#38BDF8" },
+    terracotta: { bg: "#FDF6F0", secondary: "#FFFBF7", primary: "#C2410C", accent: "#EA580C" },
+    emerald: { bg: "#070A12", secondary: "#0D121F", primary: "#10B981", accent: "#22D3EE" },
   };
 
   function isColorLight(hex) {
@@ -382,14 +355,14 @@ function initIntakeWizard() {
     previewBox.style.backgroundColor = bg;
     previewInner.style.backgroundColor = sec;
     previewTag.style.color = acc;
-    previewHeading.style.color = surfaceIsLight ? "#0F172A" : "#FFFFFF";
+    previewHeading.style.color = surfaceIsLight ? "#141414" : "#FFFFFF";
     previewBody.style.color = surfaceIsLight ? "#334155" : "#CBD5E1";
     previewBtn.style.backgroundColor = pri;
-    previewBtn.style.color = primaryIsLight ? "#070A12" : "#FFFFFF";
+    previewBtn.style.color = primaryIsLight ? "#141414" : "#FFFFFF";
 
     if (fontPreference) {
       const selectedFontOpt = fontPreference.options[fontPreference.selectedIndex];
-      const headingFont = selectedFontOpt.getAttribute("data-heading-font") || "'Space Grotesk', sans-serif";
+      const headingFont = selectedFontOpt.getAttribute("data-heading-font") || "'Plus Jakarta Sans', sans-serif";
       const bodyFont = selectedFontOpt.getAttribute("data-body-font") || "'Inter', sans-serif";
       previewHeading.style.fontFamily = headingFont;
       previewBody.style.fontFamily = bodyFont;
@@ -406,11 +379,11 @@ function initIntakeWizard() {
       if (!p) return;
 
       document.querySelectorAll(".preset-btn").forEach((b) => {
-        b.classList.remove("border-2", "border-emerald-500", "active");
-        b.classList.add("border", "border-slate-800");
+        b.classList.remove("active", "bg-stonebg", "border-ink", "shadow-[3px_3px_0px_#141414]");
+        b.classList.add("bg-white", "border-ink/30");
       });
-      btn.classList.remove("border", "border-slate-800");
-      btn.classList.add("border-2", "border-emerald-500", "active");
+      btn.classList.remove("bg-white", "border-ink/30");
+      btn.classList.add("active", "bg-stonebg", "border-ink", "shadow-[3px_3px_0px_#141414]");
 
       colorBg.value = p.bg;
       colorSecondary.value = p.secondary;
@@ -434,9 +407,7 @@ function initIntakeWizard() {
     updateLivePrompt();
   });
 
-  // ------------------------------------------------------------------------
   // E. Dynamic Repeatable Website Sections + Per-Section Image Upload Previews
-  // ------------------------------------------------------------------------
   function attachSectionListeners(block) {
     const fileInput = block.querySelector(".section-file-input");
     const previewGrid = block.querySelector(".image-preview-grid");
@@ -459,11 +430,11 @@ function initIntakeWizard() {
 
         files.forEach((file) => {
           const card = document.createElement("div");
-          card.className = "rounded-lg bg-panel border border-slate-800 p-1.5 text-center overflow-hidden";
+          card.className = "rounded-lg bg-white border-2 border-ink p-1.5 text-center overflow-hidden";
 
           if (file.type.startsWith("image/")) {
             const img = document.createElement("img");
-            img.className = "w-full h-16 object-cover rounded";
+            img.className = "w-full h-16 object-cover rounded border border-ink";
             img.alt = file.name;
             const reader = new FileReader();
             reader.onload = (e) => {
@@ -474,7 +445,7 @@ function initIntakeWizard() {
           }
 
           const label = document.createElement("div");
-          label.className = "text-[10px] font-mono text-slate-300 truncate mt-1";
+          label.className = "text-[10px] font-mono font-bold text-ink truncate mt-1";
           label.textContent = file.name;
           card.appendChild(label);
 
@@ -551,35 +522,35 @@ function initIntakeWizard() {
     const suggestedTitle = placeholders[(idx - 2) % placeholders.length];
 
     const newBlock = document.createElement("div");
-    newBlock.className = "section-block animate-section-in bg-void border border-slate-800 rounded-xl p-5 space-y-4";
+    newBlock.className = "section-block animate-section-in bg-stonebg border-2 border-ink shadow-[3px_3px_0px_#141414] rounded-xl p-5 space-y-4";
     newBlock.setAttribute("data-section-index", String(idx));
 
     newBlock.innerHTML = `
       <div class="flex items-center justify-between">
-        <span class="section-badge text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">Section #${idx}</span>
-        <button type="button" class="remove-section-btn inline-flex items-center gap-1 text-xs font-mono text-rose-400 hover:text-rose-300">
+        <span class="section-badge text-xs font-mono uppercase tracking-wider text-tealcraft font-extrabold">Section #${idx}</span>
+        <button type="button" class="remove-section-btn inline-flex items-center gap-1 text-xs font-mono font-extrabold text-rose-700 hover:text-rose-900 underline">
           <span>Remove Section</span> &times;
         </button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Section Title / Topic *</label>
+          <label class="block text-xs font-mono font-extrabold text-ink mb-1.5">Section Title / Topic *</label>
           <input type="text" name="Section_${idx}_Title" required placeholder="e.g., ${suggestedTitle}"
-                 class="section-title-input w-full px-3.5 py-2.5 rounded-lg bg-panel border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm" />
+                 class="section-title-input w-full px-3.5 py-2.5 rounded-lg bg-white border-2 border-ink text-ink placeholder-neutral-500 focus:outline-none text-sm font-medium" />
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Attach Images / Media for This Section</label>
+          <label class="block text-xs font-mono font-extrabold text-ink mb-1.5">Attach Images / Media for This Section</label>
           <input type="file" name="Section_${idx}_Images" accept="image/*" multiple
-                 class="section-file-input block w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-500/15 file:text-emerald-400 hover:file:bg-emerald-500/25 cursor-pointer bg-panel border border-slate-800 rounded-lg p-1" />
+                 class="section-file-input block w-full text-xs text-ink file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-2 file:border-ink file:text-xs file:font-extrabold file:bg-ochre file:text-ink cursor-pointer bg-white border-2 border-ink rounded-lg p-1" />
         </div>
       </div>
 
       <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Text / Information to Include *</label>
+        <label class="block text-xs font-mono font-extrabold text-ink mb-1.5">Text / Information to Include *</label>
         <textarea name="Section_${idx}_Content" rows="3" required placeholder="Describe the copy, list items, or changes for this section..."
-                  class="section-content-input w-full px-3.5 py-2.5 rounded-lg bg-panel border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm"></textarea>
+                  class="section-content-input w-full px-3.5 py-2.5 rounded-lg bg-white border-2 border-ink text-ink placeholder-neutral-500 focus:outline-none text-sm font-medium"></textarea>
       </div>
 
       <div class="image-preview-grid hidden grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3 pt-2"></div>
@@ -590,9 +561,7 @@ function initIntakeWizard() {
     updateLivePrompt();
   });
 
-  // ------------------------------------------------------------------------
   // F. Silent Internal Engineering Prompt Compiler (Sent to Studio Only)
-  // ------------------------------------------------------------------------
   function collectFormDataObject() {
     const blocks = Array.from(sectionsContainer.querySelectorAll(".section-block"));
     const sections = blocks.map((block, i) => {
@@ -639,10 +608,10 @@ function initIntakeWizard() {
         typographyMood: fontPreference?.value || "",
         layoutStructure: siteStructure?.value || "",
         paletteHex: {
-          background: colorBg?.value.toUpperCase() || "#070A12",
-          secondarySurface: colorSecondary?.value.toUpperCase() || "#0D121F",
-          primaryBrand: colorPrimary?.value.toUpperCase() || "#10B981",
-          accentHighlight: colorAccent?.value.toUpperCase() || "#22D3EE",
+          background: colorBg?.value.toUpperCase() || "#F3EFEA",
+          secondarySurface: colorSecondary?.value.toUpperCase() || "#FFFFFF",
+          primaryBrand: colorPrimary?.value.toUpperCase() || "#D97706",
+          accentHighlight: colorAccent?.value.toUpperCase() || "#0F766E",
         },
       },
       conversionAndLongevity: {
@@ -707,11 +676,10 @@ ${linkedinBlock ? linkedinBlock + "\n\n" : ""}## AUDIENCE, CONVERSION & LONGEVIT
 - #1 Primary Conversion CTA: ${data.conversionAndLongevity.primaryVisitorCTA}
 - Local / Niche SEO Keywords: ${data.conversionAndLongevity.seoKeywordsAndCity}
 - Long-Term Maintainability Strategy: ${data.conversionAndLongevity.longevityMaintenancePlan}
-  (Architecture Rule: Keep copy, links, and project/service cards cleanly organized and well-commented so future $35–$70 updates or client self-edits take minutes without breaking layout.)
 
 ## VISUAL DESIGN SYSTEM & EXACT COLOR TOKENS
 - Aesthetic Style: ${data.visualSystem.aestheticStyle}
-- Typography Pairing: ${data.visualSystem.typographyMood} (Load exact Google Fonts in <head>)
+- Typography Pairing: ${data.visualSystem.typographyMood}
 - Layout Architecture: ${data.visualSystem.layoutStructure}
 - Exact Hex Color Palette:
   - Background Base: ${data.visualSystem.paletteHex.background}
@@ -754,9 +722,7 @@ ${socialLines}
     el.addEventListener("change", updateLivePrompt);
   });
 
-  // ------------------------------------------------------------------------
   // G. Download JSON Brief Backup
-  // ------------------------------------------------------------------------
   downloadJsonBtn?.addEventListener("click", () => {
     const data = collectFormDataObject();
     data.generatedGeminiBuildPrompt = buildGeminiEngineeringPrompt(data);

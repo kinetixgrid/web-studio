@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,24 +9,23 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            void: '#070A12',
-            panel: '#0D121F',
-            elevated: '#131B2E',
-            emerald: { 400: '#34D399', 500: '#10B981', 600: '#059669' },
-            cyan: { 400: '#22D3EE', 500: '#06B6D4' }
+            stonebg: '#F3EFEA',
+            ink: '#141414',
+            ochre: '#D97706',
+            tealcraft: '#0F766E',
+            sand: '#E7E1D8'
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           }
         }
@@ -35,215 +34,219 @@
   </script>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="bg-void text-slate-200 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="bg-stonebg text-ink font-sans antialiased selection:bg-ochre selection:text-white">
 
   <!-- Shared Multi-Page Header -->
-  <header class="sticky top-0 z-50 backdrop-blur-xl bg-void/85 border-b border-slate-800/80">
+  <header class="sticky top-0 z-50 bg-stonebg/95 backdrop-blur-md border-b-2 border-ink">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-lg bg-panel border border-emerald-500/40 flex items-center justify-center shadow-lg shadow-emerald-500/10 group-hover:scale-105 transition-all">
-          <span class="font-display font-bold text-sm tracking-tighter bg-gradient-to-br from-emerald-400 to-cyan-400 bg-clip-text text-transparent">KG</span>
+        <div class="w-9 h-9 rounded-lg bg-ochre border-2 border-ink shadow-[2px_2px_0px_#141414] flex items-center justify-center font-display font-extrabold text-sm text-ink group-hover:bg-tealcraft group-hover:text-white transition-colors">
+          KG
         </div>
-        <span class="font-display font-bold text-white tracking-tight text-lg">Kinetix<span class="text-emerald-400">Grid</span></span>
+        <span class="font-display font-extrabold text-ink tracking-tight text-xl">KinetixGrid</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-        <a href="index.html" class="hover:text-emerald-400 transition-colors">Overview</a>
-        <a href="services.html" class="text-emerald-400 font-semibold">Services &amp; Research</a>
-        <a href="domains.html" class="hover:text-emerald-400 transition-colors">Domain Ownership</a>
-        <a href="workflow.html" class="hover:text-emerald-400 transition-colors">Build Workflow</a>
-        <a href="portfolio.html" class="hover:text-emerald-400 transition-colors">Case Studies</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-ink">
+        <a href="index.html" class="hover:text-tealcraft transition-colors">Overview</a>
+        <a href="services.html" class="underline decoration-2 decoration-ochre underline-offset-4">Services &amp; Research</a>
+        <a href="domains.html" class="hover:text-tealcraft transition-colors">Domain Ownership</a>
+        <a href="workflow.html" class="hover:text-tealcraft transition-colors">Build Workflow</a>
+        <a href="portfolio.html" class="hover:text-tealcraft transition-colors">Case Studies</a>
       </nav>
 
       <div class="flex items-center gap-3">
-        <a href="intake.html" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-void font-bold text-xs sm:text-sm px-4 py-2 rounded-lg transition-all shadow-lg shadow-emerald-500/20">
-          <span>Launch Brief</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        <a href="intake.html" class="nb-btn inline-flex items-center gap-2 bg-ochre hover:bg-amber-500 text-ink font-display font-extrabold text-xs sm:text-sm px-4 py-2 rounded-lg">
+          <span>Start Intake</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
         </a>
-        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-slate-800 text-slate-300 hover:text-white">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="nb-btn md:hidden p-2 rounded-lg bg-white text-ink">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
 
-    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-panel px-4 py-4 space-y-2.5 text-sm">
-      <a href="index.html" class="block py-1.5 text-slate-300 hover:text-emerald-400">Overview</a>
-      <a href="services.html" class="block py-1.5 text-emerald-400 font-semibold">Services, Pricing &amp; ROI Research</a>
-      <a href="domains.html" class="block py-1.5 text-slate-300 hover:text-emerald-400">Full Domain Ownership</a>
-      <a href="workflow.html" class="block py-1.5 text-slate-300 hover:text-emerald-400">6-Step Build &amp; Trust Workflow</a>
-      <a href="portfolio.html" class="block py-1.5 text-slate-300 hover:text-emerald-400">Live Case Studies</a>
-      <a href="intake.html" class="block w-full text-center py-2.5 mt-2 rounded-lg bg-emerald-500 text-void font-bold">Start Project Intake &rarr;</a>
+    <div id="mobileMenu" class="hidden md:hidden border-t-2 border-ink bg-white px-4 py-4 space-y-2.5 text-sm font-bold">
+      <a href="index.html" class="block py-1.5 hover:text-tealcraft">Overview</a>
+      <a href="services.html" class="block py-1.5 text-ochre">Services, Pricing &amp; ROI Research</a>
+      <a href="domains.html" class="block py-1.5 hover:text-tealcraft">Full Domain Ownership</a>
+      <a href="workflow.html" class="block py-1.5 hover:text-tealcraft">6-Step Build &amp; Trust Workflow</a>
+      <a href="portfolio.html" class="block py-1.5 hover:text-tealcraft">Live Case Studies</a>
+      <a href="intake.html" class="nb-btn block w-full text-center py-2.5 mt-2 rounded-lg bg-ochre text-ink font-extrabold">Start Project Intake &rarr;</a>
     </div>
   </header>
 
   <!-- Hero -->
-  <section class="relative pt-14 pb-16 border-b border-slate-800/80 overflow-hidden">
-    <div class="absolute inset-0 kg-grid-bg kg-grid-mask pointer-events-none"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Flat-Rate Builds &amp; Empirical Value</span>
-      <h1 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2 max-w-3xl">
+  <section class="relative nb-dot-bg pt-14 pb-16 border-b-2 border-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-white border-2 border-ink">
+        FLAT-RATE PACKAGES &amp; EMPIRICAL ROI
+      </span>
+      <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink mt-3 max-w-3xl">
         Services, Pricing &amp; Why Owned Sites Outperform Rented Templates
       </h1>
-      <p class="text-slate-300 mt-4 max-w-2xl text-base leading-relaxed">
-        Every KinetixGrid build is delivered as clean, portable HTML5, Tailwind CSS, and JavaScript. Below is each package alongside the performance, conversion, and ownership research behind why it pays for itself.
+      <p class="text-neutral-700 mt-4 max-w-2xl text-base leading-relaxed font-medium">
+        Every KinetixGrid build is delivered as clean, portable HTML5, Tailwind CSS, and JavaScript. Review each service tier alongside the performance, conversion, and ownership research behind why it pays for itself.
       </p>
     </div>
   </section>
 
-  <!-- Part A: New Build Tiers + Built-In Research Rationale -->
-  <section class="py-20 border-b border-slate-800/80">
+  <!-- Part A: New Build Tiers + Research Rationale -->
+  <section class="py-20 border-b-2 border-ink">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
         <!-- Tier 1 -->
-        <div class="kg-card rounded-2xl p-7 flex flex-col justify-between reveal-zoom">
+        <div class="nb-card rounded-2xl p-7 flex flex-col justify-between reveal-zoom">
           <div>
             <div class="flex items-center justify-between">
-              <span class="text-xs font-mono uppercase tracking-wider text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded border border-cyan-500/20">TIER 01</span>
-              <span class="text-xs font-mono text-slate-400">3–4 DAY DELIVERY</span>
+              <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded bg-stonebg border-2 border-ink text-ink">TIER 01</span>
+              <span class="font-mono text-xs font-bold text-neutral-600">3–4 DAY DELIVERY</span>
             </div>
-            <h2 class="font-display font-bold text-xl text-white mt-4">The Career &amp; Resume Launchpad</h2>
-            <p class="text-sm text-slate-400 mt-2">Engineered for job seekers, graduates, executives, and consultants needing an interactive digital portfolio.</p>
+            <h2 class="font-display font-extrabold text-xl text-ink mt-4">The Career &amp; Resume Launchpad</h2>
+            <p class="text-sm text-neutral-700 mt-2">Engineered for job seekers, graduates, executives, and consultants needing an interactive digital portfolio.</p>
 
-            <div class="mt-6 pb-6 border-b border-slate-800">
+            <div class="mt-6 pb-6 border-b-2 border-ink">
               <div class="flex items-baseline gap-2">
-                <span class="font-display font-bold text-4xl text-white">$149</span>
-                <span class="text-xs font-mono text-slate-400">ONE-TIME</span>
+                <span class="font-display font-extrabold text-4xl text-ink">$149</span>
+                <span class="text-xs font-mono font-bold text-neutral-600">ONE-TIME</span>
               </div>
-              <p class="text-xs text-emerald-400 mt-1">Costs less than 1 year of basic site builders</p>
+              <p class="text-xs font-bold text-tealcraft mt-1">Costs less than 1 year of basic site builders</p>
             </div>
 
             <!-- Research Callout Box -->
-            <div class="mt-5 p-3.5 rounded-xl bg-void border border-cyan-500/25">
-              <div class="text-[11px] font-mono uppercase text-cyan-400 font-semibold">Why Interactive Portfolios Win</div>
-              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                Hiring teams spend ~6–8 seconds scanning static PDFs. Pairing a scannable layout with clickable project case studies, live metrics, and a one-click PDF download turns passive applications into verifiable proof of work—and stays online free on GitHub Pages or Vercel for your entire career.
+            <div class="mt-5 p-4 rounded-xl bg-stonebg border-2 border-ink">
+              <div class="text-[11px] font-mono uppercase text-tealcraft font-extrabold">Why Interactive Portfolios Win</div>
+              <p class="text-xs text-neutral-800 mt-1.5 leading-relaxed font-medium">
+                Hiring teams typically spend ~6–8 seconds scanning static PDFs. Pairing a scannable layout with clickable project case studies, live metrics, and a one-click PDF download turns passive applications into verifiable proof of work—and stays online free on GitHub Pages or Vercel for your entire career.
               </p>
             </div>
 
-            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+            <ul class="mt-6 space-y-3 text-sm text-neutral-800 font-medium">
               <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">&check;</span>
+                <span class="text-tealcraft font-extrabold">&check;</span>
                 <span>Custom single-page interactive resume &amp; project showcase</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">&check;</span>
+                <span class="text-tealcraft font-extrabold">&check;</span>
                 <span>Mobile-responsive recruiter-ready layout + downloadable PDF CV</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">&check;</span>
+                <span class="text-tealcraft font-extrabold">&check;</span>
                 <span>LinkedIn, GitHub, and direct contact integration</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">&check;</span>
+                <span class="text-tealcraft font-extrabold">&check;</span>
                 <span>$0/mo hosting deployment on GitHub Pages or Vercel + full source ZIP</span>
               </li>
             </ul>
           </div>
 
-          <a href="intake.html?package=tier1" class="mt-8 block text-center w-full py-3 px-4 rounded-xl bg-void hover:bg-emerald-500 text-white hover:text-void border border-slate-800 hover:border-emerald-500 font-bold text-sm transition-all">
+          <a href="intake.html?package=tier1" class="nb-btn mt-8 block text-center w-full py-3 px-4 rounded-xl bg-stonebg hover:bg-ochre text-ink font-display font-extrabold text-sm">
             Select Launchpad ($149) &rarr;
           </a>
         </div>
 
         <!-- Tier 2 -->
-        <div class="kg-card rounded-2xl p-7 flex flex-col justify-between border-2 border-emerald-500 shadow-2xl shadow-emerald-500/10 reveal-zoom reveal-delay-1">
+        <div class="nb-card rounded-2xl p-7 flex flex-col justify-between bg-white relative reveal-zoom reveal-delay-1">
+          <div class="nb-sticker absolute -top-4 right-5 bg-ochre text-ink font-mono text-xs font-extrabold px-3 py-1 rounded">
+            MOST POPULAR
+          </div>
           <div>
             <div class="flex items-center justify-between">
-              <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/30">TIER 02 // MOST POPULAR</span>
-              <span class="text-xs font-mono text-slate-400">4–6 DAY DELIVERY</span>
+              <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded bg-tealcraft text-white border-2 border-ink">TIER 02</span>
+              <span class="font-mono text-xs font-bold text-neutral-600">4–6 DAY DELIVERY</span>
             </div>
-            <h2 class="font-display font-bold text-xl text-white mt-4">Small Business &amp; Brand Starter</h2>
-            <p class="text-sm text-slate-400 mt-2">Built for local businesses, barbers, trainers, studios, and consultants converting local search traffic.</p>
+            <h2 class="font-display font-extrabold text-xl text-ink mt-4">Small Business &amp; Brand Starter</h2>
+            <p class="text-sm text-neutral-700 mt-2">Built for local businesses, barbers, trainers, studios, and consultants converting local search traffic.</p>
 
-            <div class="mt-6 pb-6 border-b border-slate-800">
+            <div class="mt-6 pb-6 border-b-2 border-ink">
               <div class="flex items-baseline gap-2">
-                <span class="font-display font-bold text-4xl text-white">$349</span>
-                <span class="text-xs font-mono text-slate-400">ONE-TIME</span>
+                <span class="font-display font-extrabold text-4xl text-ink">$349</span>
+                <span class="text-xs font-mono font-bold text-neutral-600">ONE-TIME</span>
               </div>
-              <p class="text-xs text-emerald-400 mt-1">Includes FREE Custom Domain DNS &amp; SSL Setup ($25 value)</p>
+              <p class="text-xs font-bold text-ochre mt-1">Includes FREE Custom Domain DNS &amp; SSL Setup ($25 value)</p>
             </div>
 
             <!-- Research Callout Box -->
-            <div class="mt-5 p-3.5 rounded-xl bg-void border border-emerald-500/30">
-              <div class="text-[11px] font-mono uppercase text-emerald-400 font-semibold">Speed, Local SEO &amp; Full Custody</div>
-              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                Web performance research consistently shows mobile visitors abandon slow-loading pages after ~3 seconds. Hand-coded static pages eliminate bloated drag-and-drop scripts, improve Google Core Web Vitals for local map/search discovery, and ensure you never lose your site if you cancel a subscription.
+            <div class="mt-5 p-4 rounded-xl bg-stonebg border-2 border-ink">
+              <div class="text-[11px] font-mono uppercase text-ochre font-extrabold">Speed, Local SEO &amp; Full Custody</div>
+              <p class="text-xs text-neutral-800 mt-1.5 leading-relaxed font-medium">
+                Web performance research generally shows mobile visitors abandon slow-loading pages after ~3 seconds. Hand-coded static pages avoid bloated drag-and-drop scripts, support strong Google Core Web Vitals for local search discovery, and ensure you never lose your site if you cancel a subscription.
               </p>
             </div>
 
-            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+            <ul class="mt-6 space-y-3 text-sm text-neutral-800 font-medium">
               <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">&check;</span>
+                <span class="text-tealcraft font-extrabold">&check;</span>
                 <span>Up to <strong>4 separate HTML pages</strong> (Home, About, Services, Contact)</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">&check;</span>
+                <span class="text-tealcraft font-extrabold">&check;</span>
                 <span>Bespoke brand palette, Google Fonts pairing &amp; responsive UI</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">&check;</span>
+                <span class="text-tealcraft font-extrabold">&check;</span>
                 <span>Lead-capture contact form wired to your inbox + Google Maps embed</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">&check;</span>
+                <span class="text-tealcraft font-extrabold">&check;</span>
                 <span><strong>FREE Custom Domain &amp; SSL Setup</strong> + full GitHub/ZIP handoff</span>
               </li>
             </ul>
           </div>
 
-          <a href="intake.html?package=tier2" class="mt-8 block text-center w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-void font-extrabold text-sm transition-all shadow-lg shadow-emerald-500/20">
+          <a href="intake.html?package=tier2" class="nb-btn mt-8 block text-center w-full py-3 px-4 rounded-xl bg-ochre hover:bg-amber-500 text-ink font-display font-extrabold text-sm">
             Select Business Starter ($349) &rarr;
           </a>
         </div>
 
         <!-- Tier 3 -->
-        <div class="kg-card rounded-2xl p-7 flex flex-col justify-between reveal-zoom reveal-delay-2">
+        <div class="nb-card rounded-2xl p-7 flex flex-col justify-between reveal-zoom reveal-delay-2">
           <div>
             <div class="flex items-center justify-between">
-              <span class="text-xs font-mono uppercase tracking-wider text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded border border-cyan-500/20">TIER 03</span>
-              <span class="text-xs font-mono text-slate-400">PRIORITY 5–7 DAYS</span>
+              <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded bg-stonebg border-2 border-ink text-ink">TIER 03</span>
+              <span class="font-mono text-xs font-bold text-neutral-600">PRIORITY 5–7 DAYS</span>
             </div>
-            <h2 class="font-display font-bold text-xl text-white mt-4">Pro Showcase &amp; Custom Web Build</h2>
-            <p class="text-sm text-slate-400 mt-2">For growing brands, publications, and data-driven organizations needing custom interactivity.</p>
+            <h2 class="font-display font-extrabold text-xl text-ink mt-4">Pro Showcase &amp; Custom Web Build</h2>
+            <p class="text-sm text-neutral-700 mt-2">For growing brands, publications, and data-driven organizations needing custom interactivity.</p>
 
-            <div class="mt-6 pb-6 border-b border-slate-800">
+            <div class="mt-6 pb-6 border-b-2 border-ink">
               <div class="flex items-baseline gap-2">
-                <span class="font-display font-bold text-4xl text-white">$699+</span>
-                <span class="text-xs font-mono text-slate-400">ONE-TIME</span>
+                <span class="font-display font-extrabold text-4xl text-ink">$699+</span>
+                <span class="text-xs font-mono font-bold text-neutral-600">ONE-TIME</span>
               </div>
-              <p class="text-xs text-cyan-400 mt-1">Includes FREE Domain Setup + Priority Build Queue</p>
+              <p class="text-xs font-bold text-tealcraft mt-1">Includes FREE Domain Setup + Priority Build Queue</p>
             </div>
 
             <!-- Research Callout Box -->
-            <div class="mt-5 p-3.5 rounded-xl bg-void border border-cyan-500/25">
-              <div class="text-[11px] font-mono uppercase text-cyan-400 font-semibold">Interactive Trust &amp; Zero IP Lock-In</div>
-              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                Interactive calculators, filterable catalogs, and custom animations increase time-on-site and buyer confidence. Unlike proprietary agency platforms that hold custom logic hostage, you receive 100% of the modular source code so any developer can extend it later.
+            <div class="mt-5 p-4 rounded-xl bg-stonebg border-2 border-ink">
+              <div class="text-[11px] font-mono uppercase text-tealcraft font-extrabold">Interactive Trust &amp; Portable Logic</div>
+              <p class="text-xs text-neutral-800 mt-1.5 leading-relaxed font-medium">
+                Interactive calculators, filterable catalogs, and purposeful transitions increase time-on-site and buyer confidence. Unlike proprietary agency platforms that lock custom logic behind buyout fees, you receive 100% of the modular source code so any developer can extend it later.
               </p>
             </div>
 
-            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+            <ul class="mt-6 space-y-3 text-sm text-neutral-800 font-medium">
               <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">&check;</span>
+                <span class="text-tealcraft font-extrabold">&check;</span>
                 <span><strong>5+ custom pages</strong> or interactive analytics/media portal</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">&check;</span>
+                <span class="text-tealcraft font-extrabold">&check;</span>
                 <span>Filterable portfolio/product grids, estimators &amp; scroll choreography</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">&check;</span>
+                <span class="text-tealcraft font-extrabold">&check;</span>
                 <span>Analytics integration, schema metadata &amp; speed tuning</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">&check;</span>
+                <span class="text-tealcraft font-extrabold">&check;</span>
                 <span><strong>FREE Domain &amp; SSL Setup</strong> + complete repository transfer</span>
               </li>
             </ul>
           </div>
 
-          <a href="intake.html?package=tier3" class="mt-8 block text-center w-full py-3 px-4 rounded-xl bg-void hover:bg-cyan-400 text-white hover:text-void border border-slate-800 hover:border-cyan-400 font-bold text-sm transition-all">
+          <a href="intake.html?package=tier3" class="nb-btn mt-8 block text-center w-full py-3 px-4 rounded-xl bg-tealcraft hover:bg-teal-700 text-white font-display font-extrabold text-sm">
             Select Pro Build ($699+) &rarr;
           </a>
         </div>
@@ -253,23 +256,25 @@
   </section>
 
   <!-- Interactive 3-Year Total Cost of Ownership (TCO) Calculator -->
-  <section id="calculator" class="py-20 bg-panel/40 border-b border-slate-800/80">
+  <section id="calculator" class="py-20 bg-white border-b-2 border-ink">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal-zoom">
-      <div class="kg-card rounded-3xl p-8 sm:p-10">
-        <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">Empirical Ownership Math</span>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-2">3-Year Total Cost of Ownership (TCO) Calculator</h2>
-        <p class="text-slate-300 mt-2 text-sm sm:text-base">
+      <div class="nb-card rounded-3xl p-8 sm:p-10 bg-stonebg">
+        <span class="inline-block font-mono text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-ochre text-ink border-2 border-ink">
+          EMPIRICAL OWNERSHIP MATH
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink mt-3">3-Year Total Cost of Ownership (TCO) Calculator</h2>
+        <p class="text-neutral-700 mt-2 text-sm sm:text-base font-medium">
           Slide to compare what a typical monthly website builder or agency retainer costs over 36 months versus owning your KinetixGrid Tier 2 ($349) site outright (~$12/yr direct domain renewal).
         </p>
 
         <div class="mt-8 space-y-6">
           <div>
             <div class="flex items-center justify-between text-sm mb-2">
-              <label for="tcoMonthlySlider" class="font-semibold text-slate-200">Typical Rented Platform / Retainer Monthly Fee:</label>
-              <span id="tcoMonthlyLabel" class="font-mono font-bold text-cyan-400">$36 / mo (Standard Biz Builder)</span>
+              <label for="tcoMonthlySlider" class="font-bold text-ink">Typical Rented Platform / Retainer Monthly Fee:</label>
+              <span id="tcoMonthlyLabel" class="font-mono font-extrabold text-tealcraft">$36 / mo (Standard Biz Builder)</span>
             </div>
-            <input type="range" id="tcoMonthlySlider" class="kg-slider" min="16" max="150" step="2" value="36" />
-            <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1.5">
+            <input type="range" id="tcoMonthlySlider" class="nb-slider" min="16" max="150" step="2" value="36" />
+            <div class="flex justify-between text-[11px] font-mono font-bold text-neutral-600 mt-1.5">
               <span>$16/mo (Basic)</span>
               <span>$36/mo (Business)</span>
               <span>$85/mo (Commerce)</span>
@@ -278,22 +283,22 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div class="p-5 rounded-2xl bg-void border border-slate-800">
-              <div class="text-xs font-mono text-slate-400">3-YR RENTED PLATFORM COST</div>
-              <div id="tcoRentedTotal" class="font-display font-bold text-3xl text-rose-400 mt-1">$1,356</div>
-              <div class="text-xs text-slate-400 mt-1">Includes ~$20/yr marked-up domain &amp; zero code rights</div>
+            <div class="p-5 rounded-2xl bg-white border-2 border-ink shadow-[3px_3px_0px_#141414]">
+              <div class="text-xs font-mono font-bold text-neutral-600">3-YR RENTED PLATFORM COST</div>
+              <div id="tcoRentedTotal" class="font-display font-extrabold text-3xl text-rose-600 mt-1">$1,356</div>
+              <div class="text-xs text-neutral-700 mt-1 font-medium">Includes ~$20/yr marked-up domain &amp; zero code rights</div>
             </div>
 
-            <div class="p-5 rounded-2xl bg-void border border-emerald-500/30">
-              <div class="text-xs font-mono text-emerald-400">3-YR KINETIXGRID OWNED COST</div>
-              <div class="font-display font-bold text-3xl text-white mt-1">$385</div>
-              <div class="text-xs text-slate-400 mt-1">$349 one-time build + ~$12/yr direct registrar renewal</div>
+            <div class="p-5 rounded-2xl bg-white border-2 border-ink shadow-[3px_3px_0px_#141414]">
+              <div class="text-xs font-mono font-bold text-tealcraft">3-YR KINETIXGRID OWNED COST</div>
+              <div class="font-display font-extrabold text-3xl text-ink mt-1">$385</div>
+              <div class="text-xs text-neutral-700 mt-1 font-medium">$349 one-time build + ~$12/yr direct registrar renewal</div>
             </div>
 
-            <div class="p-5 rounded-2xl bg-gradient-to-br from-void to-[#0B1E1A] border border-emerald-500/50">
-              <div class="text-xs font-mono text-emerald-300">YOUR 3-YEAR NET SAVINGS</div>
-              <div id="tcoNetSavings" class="font-display font-bold text-3xl text-emerald-400 mt-1">$971</div>
-              <div class="text-xs text-emerald-200/80 mt-1">Plus 100% permanent ownership of all code &amp; assets</div>
+            <div class="p-5 rounded-2xl bg-ochre border-2 border-ink shadow-[4px_4px_0px_#141414]">
+              <div class="text-xs font-mono font-extrabold text-ink">ESTIMATED 3-YEAR SAVINGS</div>
+              <div id="tcoNetSavings" class="font-display font-extrabold text-3xl text-ink mt-1">$971</div>
+              <div class="text-xs text-ink mt-1 font-bold">Plus permanent ownership of all source code &amp; assets</div>
             </div>
           </div>
         </div>
@@ -305,58 +310,60 @@
   <section class="py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl reveal-zoom">
-        <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">On-Demand Maintenance</span>
-        <h2 class="font-display font-bold text-3xl text-white mt-2">Pay-As-You-Go Website Edits ($35 – $70)</h2>
-        <p class="text-slate-400 mt-2 text-sm sm:text-base">
-          Because you own clean, modular HTML/CSS/JS files, you never pay a monthly maintenance retainer. Only request an update when your business or resume evolves.
+        <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-white border-2 border-ink">
+          ON-DEMAND MAINTENANCE
+        </span>
+        <h2 class="font-display font-extrabold text-3xl text-ink mt-3">Pay-As-You-Go Website Edits ($35 – $70)</h2>
+        <p class="text-neutral-700 mt-2 text-sm sm:text-base font-medium">
+          Because you own clean, modular HTML/CSS/JS files, you never pay a monthly maintenance retainer. Only request an edit when your business or resume evolves.
         </p>
       </div>
 
       <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="kg-card rounded-2xl p-6 flex flex-col justify-between reveal-zoom">
+        <div class="nb-card rounded-2xl p-6 flex flex-col justify-between reveal-zoom">
           <div>
             <div class="flex items-center justify-between">
-              <span class="font-display font-bold text-3xl text-white">$35</span>
-              <span class="text-xs font-mono px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400">24-HR TURNAROUND</span>
+              <span class="font-display font-extrabold text-3xl text-ink">$35</span>
+              <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-stonebg border-2 border-ink text-ink">24-HR TURNAROUND</span>
             </div>
-            <h3 class="font-display font-bold text-lg text-white mt-3">Quick Content &amp; Photo Refresh</h3>
-            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            <h3 class="font-display font-extrabold text-lg text-ink mt-3">Quick Content &amp; Photo Refresh</h3>
+            <p class="text-sm text-neutral-700 mt-2 leading-relaxed">
               Swap headshots or gallery photos, add new resume roles, update pricing tables, adjust hours, or update contact links.
             </p>
           </div>
-          <a href="intake.html?package=update35" class="mt-6 block text-center w-full py-2.5 px-4 rounded-xl bg-void hover:bg-emerald-500 text-slate-200 hover:text-void border border-slate-800 hover:border-emerald-500 font-bold text-xs transition-all">
+          <a href="intake.html?package=update35" class="nb-btn mt-6 block text-center w-full py-2.5 px-4 rounded-xl bg-stonebg hover:bg-ochre text-ink font-display font-extrabold text-xs">
             Request $35 Quick Refresh &rarr;
           </a>
         </div>
 
-        <div class="kg-card rounded-2xl p-6 flex flex-col justify-between reveal-zoom reveal-delay-1">
+        <div class="nb-card rounded-2xl p-6 flex flex-col justify-between reveal-zoom reveal-delay-1">
           <div>
             <div class="flex items-center justify-between">
-              <span class="font-display font-bold text-3xl text-white">$50</span>
-              <span class="text-xs font-mono px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-400">24–48 HR TURNAROUND</span>
+              <span class="font-display font-extrabold text-3xl text-ink">$50</span>
+              <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-tealcraft text-white border-2 border-ink">24–48 HR TURNAROUND</span>
             </div>
-            <h3 class="font-display font-bold text-lg text-white mt-3">Section Addition &amp; Layout Polish</h3>
-            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            <h3 class="font-display font-extrabold text-lg text-ink mt-3">Section Addition &amp; Layout Polish</h3>
+            <p class="text-sm text-neutral-700 mt-2 leading-relaxed">
               Add a new content block, embed a video or photo grid, refresh brand colors/typography, or publish new case studies.
             </p>
           </div>
-          <a href="intake.html?package=update50" class="mt-6 block text-center w-full py-2.5 px-4 rounded-xl bg-void hover:bg-emerald-500 text-slate-200 hover:text-void border border-slate-800 hover:border-emerald-500 font-bold text-xs transition-all">
+          <a href="intake.html?package=update50" class="nb-btn mt-6 block text-center w-full py-2.5 px-4 rounded-xl bg-stonebg hover:bg-ochre text-ink font-display font-extrabold text-xs">
             Request $50 Section Update &rarr;
           </a>
         </div>
 
-        <div class="kg-card rounded-2xl p-6 flex flex-col justify-between reveal-zoom reveal-delay-2">
+        <div class="nb-card rounded-2xl p-6 flex flex-col justify-between reveal-zoom reveal-delay-2">
           <div>
             <div class="flex items-center justify-between">
-              <span class="font-display font-bold text-3xl text-white">$70</span>
-              <span class="text-xs font-mono px-2.5 py-1 rounded bg-purple-500/10 text-purple-300">48-HR TURNAROUND</span>
+              <span class="font-display font-extrabold text-3xl text-ink">$70</span>
+              <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-ochre text-ink border-2 border-ink">48-HR TURNAROUND</span>
             </div>
-            <h3 class="font-display font-bold text-lg text-white mt-3">Feature &amp; New Page Expansion</h3>
-            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            <h3 class="font-display font-extrabold text-lg text-ink mt-3">Feature &amp; New Page Expansion</h3>
+            <p class="text-sm text-neutral-700 mt-2 leading-relaxed">
               Build and link a new standalone HTML subpage, wire up a booking/quote form, or add custom JavaScript interactivity.
             </p>
           </div>
-          <a href="intake.html?package=update70" class="mt-6 block text-center w-full py-2.5 px-4 rounded-xl bg-void hover:bg-emerald-500 text-slate-200 hover:text-void border border-slate-800 hover:border-emerald-500 font-bold text-xs transition-all">
+          <a href="intake.html?package=update70" class="nb-btn mt-6 block text-center w-full py-2.5 px-4 rounded-xl bg-stonebg hover:bg-ochre text-ink font-display font-extrabold text-xs">
             Request $70 Page Expansion &rarr;
           </a>
         </div>
@@ -365,22 +372,22 @@
   </section>
 
   <!-- Shared Multi-Page Footer -->
-  <footer class="bg-panel border-t border-slate-800/80 py-12">
+  <footer class="bg-white border-t-2 border-ink py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg bg-void border border-emerald-500/40 flex items-center justify-center font-display font-bold text-xs text-emerald-400">KG</div>
+        <div class="w-8 h-8 rounded-lg bg-ochre border-2 border-ink flex items-center justify-center font-display font-extrabold text-xs text-ink">KG</div>
         <div>
-          <div class="font-display font-bold text-white text-sm">KinetixGrid</div>
-          <div class="text-xs text-slate-400">Engineered by Christopher J. Donalds &bull; Bowie, MD</div>
+          <div class="font-display font-extrabold text-ink text-sm">KinetixGrid</div>
+          <div class="text-xs text-neutral-600 font-medium">Engineered by Christopher J. Donalds &bull; Bowie, MD</div>
         </div>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
-        <a href="index.html" class="hover:text-emerald-400">Overview</a>
-        <a href="services.html" class="hover:text-emerald-400">Services &amp; Research</a>
-        <a href="domains.html" class="hover:text-emerald-400">Domain Ownership</a>
-        <a href="workflow.html" class="hover:text-emerald-400">Workflow</a>
-        <a href="portfolio.html" class="hover:text-emerald-400">Case Studies</a>
-        <a href="intake.html" class="text-emerald-400 font-semibold hover:text-emerald-300">Start Intake &rarr;</a>
+      <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-bold text-ink">
+        <a href="index.html" class="hover:text-ochre">Overview</a>
+        <a href="services.html" class="hover:text-ochre">Services &amp; Research</a>
+        <a href="domains.html" class="hover:text-ochre">Domain Ownership</a>
+        <a href="workflow.html" class="hover:text-ochre">Workflow</a>
+        <a href="portfolio.html" class="hover:text-ochre">Case Studies</a>
+        <a href="intake.html" class="text-tealcraft underline hover:text-ochre">Start Intake &rarr;</a>
       </div>
     </div>
   </footer>

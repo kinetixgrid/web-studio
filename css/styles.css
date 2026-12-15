@@ -1,99 +1,82 @@
-/* KinetixGrid — Architectural Grid, Spotlight Cards & Scroll-Zoom Motion */
+/* KinetixGrid — Style 2: Neo-Brutalist Craft & Hardware Manual */
 
 :root {
-  --bg-void: #070A12;
-  --bg-panel: #0D121F;
-  --bg-elevated: #131B2E;
-  --accent-emerald: #10B981;
-  --accent-cyan: #22D3EE;
+  --bg-stone: #F3EFEA;
+  --bg-paper: #FFFFFF;
+  --ink-black: #141414;
+  --accent-ochre: #D97706;
+  --accent-teal: #0F766E;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-/* Architectural Technical Grid Background */
-.kg-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(30, 41, 59, 0.32) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 41, 59, 0.32) 1px, transparent 1px);
-  background-size: 44px 44px;
+body {
+  background-color: var(--bg-stone);
+  color: var(--ink-black);
 }
 
-.kg-grid-mask {
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 55%, transparent 100%);
+/* Subtle Drafting Dot Matrix Background */
+.nb-dot-bg {
+  background-image: radial-gradient(rgba(20, 20, 20, 0.16) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
 }
 
-/* Ambient Hero Glow */
-.kg-ambient-orb {
-  position: absolute;
-  top: -140px;
-  right: -80px;
-  width: 580px;
-  height: 580px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, rgba(34, 211, 238, 0.08) 45%, rgba(7, 10, 18, 0) 72%);
-  filter: blur(48px);
-  pointer-events: none;
-  z-index: 0;
+/* Core Neo-Brutalist Hardware Card */
+.nb-card {
+  background-color: #FFFFFF;
+  border: 2px solid #141414;
+  box-shadow: 5px 5px 0px #141414;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
 }
 
-/* Mouse-Reactive Spotlight Card (.kg-card) */
-.kg-card {
-  position: relative;
-  background-color: #0D121F;
-  border: 1px solid rgba(30, 41, 59, 0.9);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
-  overflow: hidden;
+.nb-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px #141414;
 }
 
-.kg-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(16, 185, 129, 0.12),
-    rgba(34, 211, 238, 0.04) 40%,
-    transparent 75%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  z-index: 1;
+/* Tactile Pressable Button */
+.nb-btn {
+  border: 2px solid #141414;
+  box-shadow: 3px 3px 0px #141414;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-.kg-card:hover {
-  transform: translateY(-4px) scale(1.008);
-  border-color: rgba(16, 185, 129, 0.45);
-  box-shadow: 0 20px 45px -15px rgba(16, 185, 129, 0.14);
+.nb-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #141414;
 }
 
-.kg-card:hover::before {
-  opacity: 1;
+.nb-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0px #141414;
 }
 
-.kg-card > * {
-  position: relative;
-  z-index: 2;
+/* Tilted Sticker Badge */
+.nb-sticker {
+  display: inline-block;
+  border: 2px solid #141414;
+  box-shadow: 3px 3px 0px #141414;
+  transform: rotate(-1.5deg);
 }
 
 /* Portfolio Preview Zoom-In on Card Hover */
-.kg-viewport-zoom {
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+.nb-viewport-zoom {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.group:hover .kg-viewport-zoom {
+.group:hover .nb-viewport-zoom {
   transform: scale(1.035);
 }
 
 /* Scroll-Triggered Zoom & Reveal Motion */
 .reveal-zoom {
   opacity: 0;
-  transform: translateY(22px) scale(0.965);
+  transform: translateY(20px) scale(0.97);
   transition:
-    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -103,18 +86,18 @@ html {
 }
 
 .reveal-delay-1 {
-  transition-delay: 0.1s;
+  transition-delay: 0.08s;
 }
 
 .reveal-delay-2 {
-  transition-delay: 0.2s;
+  transition-delay: 0.16s;
 }
 
 /* Dynamic Section & Filter Transition */
 @keyframes slideFadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.985);
+    transform: translateY(8px) scale(0.99);
   }
   to {
     opacity: 1;
@@ -123,39 +106,40 @@ html {
 }
 
 .animate-section-in {
-  animation: slideFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slideFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .portfolio-card.hidden-card {
   display: none;
 }
 
-/* Custom Range Slider (TCO Calculator) */
-input[type="range"].kg-slider {
+/* Hard-Edged Range Slider (TCO Calculator) */
+input[type="range"].nb-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 6px;
-  border-radius: 9999px;
-  background: #1E293B;
+  height: 10px;
+  background: #FFFFFF;
+  border: 2px solid #141414;
+  border-radius: 4px;
   outline: none;
 }
 
-input[type="range"].kg-slider::-webkit-slider-thumb {
+input[type="range"].nb-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #10B981;
-  border: 2px solid #070A12;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #D97706;
+  border: 2px solid #141414;
+  box-shadow: 2px 2px 0px #141414;
   cursor: pointer;
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.55);
-  transition: transform 0.15s ease;
+  transition: transform 0.12s ease;
 }
 
-input[type="range"].kg-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
+input[type="range"].nb-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
 }
 
 /* Native Color Input Clean Styling */
@@ -171,27 +155,27 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 }
 
 input[type="color"]::-webkit-color-swatch {
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 0.45rem;
+  border: 2px solid #141414;
+  border-radius: 0.35rem;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #070A12;
+  background: #F3EFEA;
+  border-left: 2px solid #141414;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
-  border-radius: 9999px;
+  background: #141414;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #10B981;
+  background: #D97706;
 }
 
 @media (prefers-reduced-motion: reduce) {
